@@ -53,6 +53,23 @@ Start the database container using Docker Compose:
 docker-compose -f ./docker-compose.db.yaml up -d
 ```
 
+#### In development mode
+
+If in development, your backend won't be containerized. Then, you'll need to
+expose your database in the `localhost`, if you start it locally. This can be
+done at port `27017` by running the command below instead of this above:
+
+```shell
+docker-compose -f ./docker-compose.db.dev.yaml up -d
+```
+
+Then, be sure your have set up these params in your `.env` file:
+
+```sh
+MONGO_HOST=localhost
+MONGO_PORT=27017
+```
+
 ### Backend (Development)
 
 Install dependencies and start the backend in development mode:
@@ -60,7 +77,7 @@ Install dependencies and start the backend in development mode:
 ```shell
 cd backend
 yarn
-yarn dev
+yarn start:dev
 ```
 
 ### Frontend (Development)
@@ -70,7 +87,7 @@ Install dependencies and start the frontend in development mode:
 ```shell
 cd frontend
 yarn
-yarn start
+yarn dev
 ```
 
 ## Production Deployment
